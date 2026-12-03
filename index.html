@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIRENKU</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2a47">
+<!-- VERSI: bersih-1 (cek lewat View Source) -->
+<script>
+/* Buang service worker & cache lama supaya tampilan lama tidak muncul lagi */
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));
+if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));
+</script>
 <style>
 /* Desain lama dihapus. Susun ulang gaya per menu di sini. */
 body{margin:0;font:14px/1.5 system-ui,sans-serif}
